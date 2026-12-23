@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AIMeet</title>
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-left">
+      <img src="../icons/icon48.png" class="logo-icon" alt="">
+      <span class="logo-text">AIMeet</span>
+      <span id="recBadge" class="rec-badge hidden">
+        <span class="rec-dot"></span> REC
+      </span>
+    </div>
+    <div class="header-right">
+      <span id="timerDisplay" class="timer hidden">00:00</span>
+      <button id="btnSettings" class="icon-btn" title="Settings">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06-.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- No meeting screen -->
+  <div id="screenNoMeeting" class="screen active">
+    <div class="empty-state">
+      <div class="empty-icon pulse-ring">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M15 10l4.553-2.069A1 1 0 0 1 21 8.82v6.36a1 1 0 0 1-1.447.89L15 14M3 8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8z"/>
+        </svg>
+      </div>
+      <p class="empty-title">Waiting for a meeting</p>
+      <p class="empty-sub">Open Google Meet, Microsoft Teams, or Zoom to auto-detect your meeting</p>
+      <div class="platform-chips">
+        <span class="chip">Google Meet</span>
+        <span class="chip">Teams</span>
+        <span class="chip">Zoom</span>
+      </div>
+    </div>
+    <!-- History access from no-meeting screen -->
+    <div class="history-access">
+      <button id="btnOpenHistory" class="btn-secondary full-width">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        View Meeting History
+      </button>
+      <button id="btnMakeAgenda" class="btn-secondary full-width">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        Plan Meeting Agenda
+      </button>
+    </div>
+  </div>
+
+  <!-- Meeting detected / ready screen -->
+  <div id="screenMeetingReady" class="screen">
+    <div class="meeting-detected-card">
+      <div id="platformBadge" class="platform-badge"></div>
+      <div id="detectedTitle" class="detected-title"></div>
+      <p class="detected-sub">Meeting detected — ready to start transcribing</p>
+    </div>
+    <div class="caption-tip">
+      <div class="tip-icon">💡</div>
+      <div class="tip-body">
+        <strong>Enable captions first for best results.</strong>
+        Captions capture all participants. Otherwise only your mic is transcribed.
+        <div class="mode-btns">
+          <button id="btnStartCaption" class="btn-primary">Start Transcribing</button>
+          <button id="btnStartMic" class="btn-secondary">Mic only</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Active meeting screen -->
+  <div id="screenActive" class="screen">
+    <!-- Meeting info bar -->
+    <div id="meetingInfoBar" class="meeting-info-bar">
+      <div class="meeting-info-left">
+        <span id="activePlatformBadge" class="platform-badge sm"></span>
+        <span id="activeMeetingTitle" class="meeting-title-sm"></span>
+      </div>
+      <div class="meeting-controls">
+        <button id="btnPause" class="ctrl-btn" title="Pause">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+        </button>
+        <button id="btnStop" class="ctrl-btn stop" title="Stop recording">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Tab nav -->
+    <nav class="tab-nav">
+      <button class="tab-btn active" data-tab="live">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="5"/></svg>
+        Live
+      </button>
+      <button class="tab-btn" data-tab="notes">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        Notes
+      </button>
+      <button class="tab-btn" data-tab="summary">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        Summary
+      </button>
+      <button class="tab-btn" data-tab="actions">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        Actions
+      </button>
+      <button class="tab-btn" data-tab="email">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Email
+      </button>
+    </nav>
+
+    <!-- Tab content -->
+    <div class="tab-content">
+
+      <!-- LIVE tab -->
+      <div id="tab-live" class="tab-pane active">
+        <div id="modeIndicator" class="mode-indicator"></div>
+        <div id="liveTranscript" class="live-transcript"></div>
+        <div id="interimLine" class="interim-line hidden"></div>
+        <div id="liveEmpty" class="transcript-empty">
+          Listening... speak in your meeting to see the transcript appear here.
+        </div>
+      </div>
+
+      <!-- NOTES tab -->
+      <div id="tab-notes" class="tab-pane">
+        <p class="notes-hint">Your private notes — not included in the AI summary unless you choose to.</p>
+        <textarea id="notesArea" class="notes-area" placeholder="Type your notes here during the meeting...
+• Key points
+• Decisions
+• Follow-ups
+• Questions to ask"></textarea>
+        <button id="btnSaveNotes" class="btn-secondary">Save Notes</button>
+      </div>
+
+      <!-- SUMMARY tab -->
+      <div id="tab-summary" class="tab-pane">
+        <button id="btnSummary" class="btn-primary full-width">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          Generate Summary
+        </button>
+        <div id="summaryOutput" class="output-area"></div>
+      </div>
+
+      <!-- ACTIONS tab -->
+      <div id="tab-actions" class="tab-pane">
+        <div class="actions-header">
+          <div id="liveActionChips" class="live-action-chips"></div>
+          <button id="btnExtractActions" class="btn-primary full-width">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            Extract All Action Items
+          </button>
+        </div>
+        <div id="actionsOutput" class="output-area"></div>
+      </div>
+
+      <!-- EMAIL tab -->
+      <div id="tab-email" class="tab-pane">
+        <button id="btnFollowUp" class="btn-primary full-width">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Generate Follow-up Email
+        </button>
+        <div id="emailOutput" class="output-area"></div>
+      </div>
+
+    </div>
+
+    <!-- Copy bar -->
+    <div id="copyBar" class="copy-bar hidden">
+      <button id="btnCopy" class="btn-icon-sm">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        Copy
+      </button>
+      <button id="btnExportTxt" class="btn-icon-sm">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Export
+      </button>
+    </div>
+
+  </div>
+
+  <!-- History screen (shared between active + no-meeting) -->
+  <div id="screenHistory" class="screen">
+    <div class="history-header">
+      <button id="btnBackFromHistory" class="back-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+        Back
+      </button>
+      <h2 class="history-title">Meeting History</h2>
+      <button id="btnExportAll" class="icon-btn" title="Export all">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      </button>
+    </div>
+
+    <div class="history-search">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="search-icon"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input id="historySearch" type="text" placeholder="Search meetings, topics, decisions...">
+    </div>
+
+    <div class="ask-meetings-box">
+      <input id="askInput" type="text" placeholder="Ask AI: &quot;What did we decide about X?&quot;" class="ask-input">
+      <button id="btnAsk" class="btn-ask">Ask</button>
+    </div>
+    <div id="askOutput" class="ask-output hidden"></div>
+
+    <div id="historyList" class="history-list"></div>
+  </div>
+
+  <!-- Session detail screen -->
+  <div id="screenDetail" class="screen">
+    <div class="detail-header">
+      <button id="btnBackFromDetail" class="back-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+        History
+      </button>
+      <h2 id="detailTitle" class="detail-title-text"></h2>
+    </div>
+    <div id="detailMeta" class="detail-meta"></div>
+
+    <nav class="tab-nav">
+      <button class="tab-btn active" data-detail-tab="dtranscript">Transcript</button>
+      <button class="tab-btn" data-detail-tab="dsummary">Summary</button>
+      <button class="tab-btn" data-detail-tab="dactions">Actions</button>
+      <button class="tab-btn" data-detail-tab="demail">Email</button>
+    </nav>
+
+    <div class="tab-content">
+      <div id="tab-dtranscript" class="tab-pane active">
+        <div id="detailTranscript" class="detail-transcript"></div>
+      </div>
+      <div id="tab-dsummary" class="tab-pane">
+        <button id="btnDetailSummary" class="btn-primary full-width">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          Generate Summary
+        </button>
+        <div id="detailSummaryOutput" class="output-area"></div>
+      </div>
+      <div id="tab-dactions" class="tab-pane">
+        <button id="btnDetailActions" class="btn-primary full-width">Extract Action Items</button>
+        <div id="detailActionsOutput" class="output-area"></div>
+      </div>
+      <div id="tab-demail" class="tab-pane">
+        <button id="btnDetailEmail" class="btn-primary full-width">Generate Follow-up Email</button>
+        <div id="detailEmailOutput" class="output-area"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Agenda screen -->
+  <div id="screenAgenda" class="screen">
+    <div class="detail-header">
+      <button id="btnBackFromAgenda" class="back-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+        Back
+      </button>
+      <h2 class="detail-title-text">Plan Meeting Agenda</h2>
+    </div>
+    <div class="agenda-form">
+      <div class="field-group">
+        <label>Meeting Topic</label>
+        <input id="agendaTopic" type="text" placeholder="e.g. Q4 Planning, Product Review, 1:1 with John">
+      </div>
+      <div class="field-group">
+        <label>Additional Context (optional)</label>
+        <textarea id="agendaContext" rows="4" placeholder="Goals, participants, key topics to cover..."></textarea>
+      </div>
+      <button id="btnGenAgenda" class="btn-primary full-width">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        Generate Agenda
+      </button>
+    </div>
+    <div id="agendaOutput" class="output-area" style="padding:14px"></div>
+  </div>
+
+  <script src="panel.js"></script>
+</body>
+</html>

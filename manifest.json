@@ -1,0 +1,51 @@
+{
+  "manifest_version": 3,
+  "name": "AIMeet",
+  "version": "1.0.0",
+  "description": "AI meeting intelligence for Google Meet, Teams, and Zoom. Live transcription, smart summaries, action items, and a searchable meeting library — powered by your own AI key.",
+  "permissions": ["storage", "activeTab", "scripting", "sidePanel", "tabs"],
+  "host_permissions": [
+    "https://meet.google.com/*",
+    "https://*.teams.microsoft.com/*",
+    "https://teams.live.com/*",
+    "https://app.zoom.us/*",
+    "https://zoom.us/*",
+    "https://api.openai.com/*",
+    "https://api.anthropic.com/*",
+    "https://generativelanguage.googleapis.com/*"
+  ],
+  "side_panel": {
+    "default_path": "sidepanel/panel.html"
+  },
+  "background": {
+    "service_worker": "background/service_worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://meet.google.com/*",
+        "https://*.teams.microsoft.com/*",
+        "https://teams.live.com/*",
+        "https://app.zoom.us/wc/*",
+        "https://app.zoom.us/j/*"
+      ],
+      "js": ["content/meet_detector.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "open-panel": {
+      "suggested_key": { "default": "Alt+M" },
+      "description": "Open AIMeet panel"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "AIMeet"
+  },
+  "options_page": "options/options.html"
+}
