@@ -3,13 +3,8 @@
   "name": "AIMeet",
   "version": "1.0.0",
   "description": "AI meeting intelligence for Google Meet, Teams, and Zoom. Live transcription, smart summaries, action items, and a searchable meeting library — powered by your own AI key.",
-  "permissions": ["storage", "activeTab", "scripting", "sidePanel", "tabs"],
+  "permissions": ["storage", "sidePanel"],
   "host_permissions": [
-    "https://meet.google.com/*",
-    "https://*.teams.microsoft.com/*",
-    "https://teams.live.com/*",
-    "https://app.zoom.us/*",
-    "https://zoom.us/*",
     "https://api.openai.com/*",
     "https://api.anthropic.com/*",
     "https://generativelanguage.googleapis.com/*"

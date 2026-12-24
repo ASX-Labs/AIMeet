@@ -26,10 +26,9 @@ When you request a summary, follow-up email, or any AI-powered feature, the meet
 ## Permissions
 
 - **storage**: Save meetings, settings, and transcripts locally
-- **activeTab / tabs**: Communicate with the active meeting tab for caption extraction
-- **scripting**: Inject caption-reading content script on meeting platforms
 - **sidePanel**: Display the AIMeet panel
-- **host_permissions (meet.google.com, teams, zoom)**: Required to read captions from these platforms
+- **Content script on meeting pages**: Reads captions on supported meeting platforms
+- **host_permissions (AI provider APIs)**: Send your requests to the AI provider you choose
 
 ## Contact
 
